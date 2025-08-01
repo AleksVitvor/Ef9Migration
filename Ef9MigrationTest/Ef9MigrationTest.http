@@ -1,0 +1,6 @@
+@Ef9MigrationTest_HostAddress = http://localhost:5177
+
+GET {{Ef9MigrationTest_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

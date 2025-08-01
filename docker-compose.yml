@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  database:
+    image: postgres:14.18
+    environment:
+      - "POSTGRES_USERNAME=postgres"
+      - "POSTGRES_PASSWORD=postgres"
+      - "POSTGRES_DB=Configuration"
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    profiles:
+      - db
+
+volumes:
+  pgdata:
