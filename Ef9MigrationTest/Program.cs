@@ -12,6 +12,8 @@ using HangfireTasks;
 
 using Microsoft.EntityFrameworkCore;
 
+using Npgsql;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -55,6 +57,10 @@ using (var serviceScope = app.Services.GetRequiredService<IServiceScopeFactory>(
 {
     var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     context.Database.Migrate();
+    
+    context.Database.OpenConnection();
+    ((NpgsqlConnection)context.Database.GetDbConnection()).ReloadTypes();
+    await context.Database.CloseConnectionAsync();
 }
 
 app.MapGet(

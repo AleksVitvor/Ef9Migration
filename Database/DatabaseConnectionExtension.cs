@@ -15,7 +15,9 @@ public static class DatabaseConnectionExtension
         var connectionString = configuration.GetConnectionString("psql");
         var dataSourceBuilder = new NpgsqlDataSourceBuilder(connectionString);
         dataSourceBuilder.MapEnum<UserType>();
-        var dataSource = dataSourceBuilder.Build();
+        
+        // It works with Build(), but not working with BuildMultiHost()
+        var dataSource = dataSourceBuilder.BuildMultiHost().WithTargetSession(TargetSessionAttributes.ReadWrite);
         
         return dataSource;
     }
